@@ -132,6 +132,8 @@ class ProductionASGIStateMiddleware:
         import time
         from starlette.datastructures import Headers
 
+import utils.transport
+import utils.session
         headers = Headers(scope=scope)
         correlation_id = headers.get("x-correlation-id", str(uuid.uuid4())[:12])
         _cid_var.set(correlation_id)
